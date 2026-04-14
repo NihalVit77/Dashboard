@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oracle ESG · FY2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0e;
+    --surface: #111318;
+    --surface2: #181c24;
+    --surface3: #1e2330;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.1);
+    --text: #f0f2f7;
+    --muted: #6b7280;
+    --accent-green: #00e5a0;
+    --accent-blue: #4d9fff;
+    --accent-purple: #a78bfa;
+    --accent-orange: #f59e0b;
+    --accent-red: #f87171;
+    --glow-green: rgba(0,229,160,0.15);
+    --glow-blue: rgba(77,159,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Ambient background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,229,160,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -200px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(77,159,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background: rgba(10,11,14,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    animation: slideDown 0.5s ease;
+  }
+
+  @keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-logo {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .nav-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+
+  .nav-title span { color: var(--accent-green); }
+
+  .nav-badge {
+    background: rgba(0,229,160,0.12);
+    border: 1px solid rgba(0,229,160,0.25);
+    color: var(--accent-green);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 4px;
+    border: 1px solid var(--border);
+  }
+
+  .nav-tab {
+    padding: 7px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+    border: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-tab.active {
+    background: var(--surface3);
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .nav-tab:hover:not(.active) { color: var(--text); }
+
+  .nav-link {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .nav-link:hover { border-color: var(--border2); color: var(--text); }
+  .nav-link::before { content: '●'; color: var(--accent-green); font-size: 8px; }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 32px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* PAGE HEADER */
+  .page-header {
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  @keyframes fadeUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -0.8px;
+    margin-bottom: 6px;
+  }
+
+  .page-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .page-sub a { color: var(--accent-blue); text-decoration: none; }
+
+  /* KPI ROW */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 18px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: border-color 0.3s, transform 0.3s;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .kpi-card:nth-child(1) { animation-delay: 0.15s; }
+  .kpi-card:nth-child(2) { animation-delay: 0.2s; }
+  .kpi-card:nth-child(3) { animation-delay: 0.25s; }
+  .kpi-card:nth-child(4) { animation-delay: 0.3s; }
+  .kpi-card:nth-child(5) { animation-delay: 0.35s; }
+  .kpi-card:nth-child(6) { animation-delay: 0.4s; }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .kpi-card.green::before { background: linear-gradient(90deg, transparent, var(--accent-green), transparent); }
+  .kpi-card.blue::before { background: linear-gradient(90deg, transparent, var(--accent-blue), transparent); }
+  .kpi-card.purple::before { background: linear-gradient(90deg, transparent, var(--accent-purple), transparent); }
+  .kpi-card.orange::before { background: linear-gradient(90deg, transparent, var(--accent-orange), transparent); }
+  .kpi-card.red::before { background: linear-gradient(90deg, transparent, var(--accent-red), transparent); }
+
+  .kpi-card:hover { transform: translateY(-3px); border-color: var(--border2); }
+  .kpi-card:hover::before { opacity: 1; }
+
+  .kpi-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .kpi-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .kpi-card.green .kpi-value { color: var(--accent-green); }
+  .kpi-card.blue .kpi-value { color: var(--accent-blue); }
+  .kpi-card.purple .kpi-value { color: var(--accent-purple); }
+  .kpi-card.orange .kpi-value { color: var(--accent-orange); }
+  .kpi-card.red .kpi-value { color: var(--accent-red); }
+
+  .kpi-desc {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .kpi-delta {
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .delta-up { color: var(--accent-green); }
+  .delta-exceeded { color: var(--accent-orange); }
+
+  /* GRID LAYOUT */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .grid-2-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.3s; }
+  .card:nth-child(2) { animation-delay: 0.4s; }
+  .card:nth-child(3) { animation-delay: 0.5s; }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: rgba(107,114,128,0.7);
+    margin-bottom: 20px;
+  }
+
+  /* CHART BAR */
+  .chart-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 160px;
+    margin-bottom: 12px;
+  }
+
+  .chart-group {
+    flex: 1;
+    display: flex;
+    gap: 4px;
+    align-items: flex-end;
+    height: 100%;
+  }
+
+  .chart-bar {
+    flex: 1;
+    border-radius: 6px 6px 0 0;
+    transform-origin: bottom;
+    animation: growBar 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes growBar {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+
+  .bar-total { background: rgba(167,139,250,0.35); }
+  .bar-renewable { background: var(--accent-green); }
+
+  .chart-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+  }
+
+  .chart-labels {
+    display: flex;
+    justify-content: space-around;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* GOAL BARS */
+  .goal-item {
+    margin-bottom: 14px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .goal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+
+  .goal-name { color: var(--text); font-weight: 400; }
+  .goal-pct { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; }
+
+  .goal-track {
+    height: 4px;
+    background: var(--surface3);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .goal-fill {
+    height: 100%;
+    border-radius: 10px;
+    animation: growWidth 1.2s cubic-bezier(0.34, 1.2, 0.64, 1) both;
+  }
+
+  @keyframes growWidth {
+    from { width: 0 !important; }
+  }
+
+  .fill-green { background: var(--accent-green); }
+  .fill-blue { background: var(--accent-blue); }
+  .fill-purple { background: var(--accent-purple); }
+  .fill-orange { background: var(--accent-orange); }
+  .fill-full { background: linear-gradient(90deg, var(--accent-blue), var(--accent-green)); }
+
+  /* DONUT */
+  .donut-wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 12px;
+  }
+
+  .donut-svg { flex-shrink: 0; }
+
+  .donut-bg { fill: none; stroke: var(--surface3); stroke-width: 10; }
+  .donut-arc { fill: none; stroke-width: 10; stroke-linecap: round; }
+  .arc-green { stroke: var(--accent-green); stroke-dasharray: 0; animation: drawArc 1.5s ease 0.3s forwards; }
+  .arc-purple { stroke: var(--accent-purple); stroke-dasharray: 0; animation: drawArc2 1.5s ease 0.5s forwards; }
+  .arc-orange { stroke: var(--accent-orange); stroke-dasharray: 0; animation: drawArc3 1.5s ease 0.7s forwards; }
+
+  @keyframes drawArc { to { stroke-dasharray: 220 400; } }
+  @keyframes drawArc2 { to { stroke-dasharray: 15 400; } }
+  @keyframes drawArc3 { to { stroke-dasharray: 5 400; } }
+
+  .donut-legend { font-size: 12px; }
+  .donut-legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .dl-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .dl-label { color: var(--muted); }
+  .dl-val { font-weight: 600; color: var(--text); font-size: 13px; }
+
+  /* GHG SCOPES */
+  .scope-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .scope-item {
+    flex: 1;
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .scope-label { font-size: 10px; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+  .scope-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text);
+    counter-reset: num var(--n);
+  }
+  .scope-unit { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  /* WATER BARS (horizontal) */
+  .hbar-item { margin-bottom: 16px; }
+  .hbar-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .hbar-track { height: 8px; background: var(--surface3); border-radius: 6px; overflow: hidden; position: relative; }
+  .hbar-fy24 { height: 4px; border-radius: 4px; margin-bottom: 2px; animation: growWidth 1s ease 0.4s both; }
+  .hbar-fy25 { height: 4px; border-radius: 4px; animation: growWidth 1s ease 0.6s both; }
+  .hbar-legend { display: flex; gap: 12px; margin-bottom: 16px; font-size: 11px; color: var(--muted); }
+  .hl-dot { width: 8px; height: 3px; border-radius: 2px; display: inline-block; vertical-align: middle; margin-right: 4px; }
+
+  /* COMMITMENTS */
+  .commit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .commit-item:last-child { border-bottom: none; }
+
+  .commit-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .commit-body { flex: 1; }
+  .commit-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+  .commit-desc { font-size: 11px; color: var(--muted); }
+
+  .commit-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    margin-top: 4px;
+    display: inline-block;
+  }
+
+  .badge-track { background: rgba(0,229,160,0.12); color: var(--accent-green); border: 1px solid rgba(0,229,160,0.2); }
+  .badge-new { background: rgba(77,159,255,0.12); color: var(--accent-blue); border: 1px solid rgba(77,159,255,0.2); }
+  .badge-progress { background: rgba(245,158,11,0.12); color: var(--accent-orange); border: 1px solid rgba(245,158,11,0.2); }
+
+  /* SUPPLY CHAIN */
+  .supply-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+
+  .supply-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .supply-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--accent-blue);
+    margin-bottom: 4px;
+  }
+
+  .supply-val.green { color: var(--accent-green); }
+  .supply-val.orange { color: var(--accent-orange); }
+
+  .supply-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  /* E-WASTE RECOVERY */
+  .ewaste-item { margin-bottom: 14px; }
+  .ewaste-header { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+  .ewaste-name { color: var(--muted); }
+  .ewaste-val { font-weight: 600; font-family: 'Syne', sans-serif; font-size: 13px; }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    animation: fadeUp 0.5s ease 1s both;
+  }
+
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent-green); }
+
+  /* Number counter animation */
+  @keyframes countUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .count-anim { animation: countUp 0.8s ease both; }
+
+  /* Pulse dot */
+  .pulse {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,160,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(0,229,160,0); }
+  }
+
+  /* Spinner loading line at top */
+  .top-loader {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    animation: loadBar 1.2s ease-out forwards;
+    z-index: 999;
+  }
+
+  @keyframes loadBar {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  /* Section dividers */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+
+  .num-big {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-loader"></div>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">O</div>
+    <div>
+      <div class="nav-title">Oracle <span>ESG</span></div>
+    </div>
+    <div class="nav-badge">FY2025</div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active">Overview</button>
+    <button class="nav-tab">Climate</button>
+    <button class="nav-tab">People</button>
+    <button class="nav-tab">Giving</button>
+  </div>
+
+  <a href="#" class="nav-link">oracle.com/social-impact</a>
+</nav>
+
+<div class="container">
+
+  <div class="page-header">
+    <div class="page-title">Environmental &amp; Social Impact</div>
+    <div class="page-sub">
+      <span class="pulse"></span>
+      FY2025 (June 1, 2024 – May 31, 2025) · Source:
+      <a href="#">Oracle FY25 Datasheet</a> · <a href="#">Oracle Sustainability Hub</a>
+    </div>
+  </div>
+
+  <!-- KPI ROW -->
+  <div class="kpi-row">
+    <div class="kpi-card green">
+      <div class="kpi-label">Renewable Energy</div>
+      <div class="kpi-value count-anim">91%</div>
+      <div class="kpi-desc">Electricity coverage</div>
+      <div class="kpi-delta delta-up">▲ vs 88% FY24 (cloud)</div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-label">Employees</div>
+      <div class="kpi-value count-anim">163K</div>
+      <div class="kpi-desc">Global workforce</div>
+      <div class="kpi-delta delta-up">▲ +3.3K YoY</div>
+    </div>
+    <div class="kpi-card orange">
+      <div class="kpi-label">Total Giving</div>
+      <div class="kpi-value count-anim">$27.7M</div>
+      <div class="kpi-desc">Grants, sponsorships</div>
+      <div class="kpi-delta delta-up">▲ +$3M YoY</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Water Reduction</div>
+      <div class="kpi-value count-anim">53%</div>
+      <div class="kpi-desc">vs 2015 baseline</div>
+      <div class="kpi-delta delta-exceeded">⬆ Goal exceeded</div>
+    </div>
+    <div class="kpi-card purple">
+      <div class="kpi-label">Volunteers</div>
+      <div class="kpi-value count-anim">45K</div>
+      <div class="kpi-desc">167K hours donated</div>
+      <div class="kpi-delta delta-up">▲ +15K YoY</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Air Travel Cut</div>
+      <div class="kpi-value count-anim">68%</div>
+      <div class="kpi-desc">vs 2019 baseline</div>
+      <div class="kpi-delta delta-exceeded">⬆ Goal 25% exceeded</div>
+    </div>
+  </div>
+
+  <!-- ROW 2: Energy Chart + Goals -->
+  <div class="grid-2">
+    <div class="card" style="animation-delay:0.3s">
+      <div class="card-title">Energy &amp; Renewable Electricity</div>
+      <div class="card-subtitle">Total energy use vs renewable electricity (MWh)</div>
+
+      <div style="display:flex;gap:32px;margin-bottom:16px;">
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:2px;">FY2024</div>
+          <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--accent-purple)">3.8M</div>
+          <div style="font-size:10px;color:var(--muted)">Total MWh</div>
+        </div>
+        <div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:2px;">FY2025</div>
+          <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--accent-green)">5.4M</div>
+          <div style="font-size:10px;color:var(--muted)">Total MWh</div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:2px;">Renewable Share</div>
+          <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--accent-green)">91%</div>
+          <div style="font-size:10px;color:var(--muted)">FY2025</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <!-- FY2024 group -->
+        <div class="chart-group">
+          <div class="chart-bar bar-total" style="height:65%;animation-delay:0.4s;"></div>
+          <div class="chart-bar bar-renewable" style="height:50%;animation-delay:0.55s;"></div>
+        </div>
+        <!-- FY2025 group -->
+        <div class="chart-group">
+          <div class="chart-bar bar-total" style="height:100%;animation-delay:0.6s;"></div>
+          <div class="chart-bar bar-renewable" style="height:94%;animation-delay:0.75s;"></div>
+        </div>
+      </div>
+
+      <div class="chart-labels">
+        <span>FY2024</span>
+        <span>FY2025</span>
+      </div>
+
+      <div class="chart-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:rgba(167,139,250,0.35)"></div>
+          Total Energy
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--accent-green)"></div>
+          Renewable Electricity
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="animation-delay:0.4s">
+      <div class="card-title">2025 Goal Achievement</div>
+      <div class="card-subtitle">Progress vs stated goals</div>
+
+      <div class="goal-item" style="animation-delay:0.5s">
+        <div class="goal-header">
+          <span class="goal-name">Renewable Energy</span>
+          <span class="goal-pct" style="color:var(--accent-green)">91%</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill fill-green" style="width:91%"></div></div>
+      </div>
+
+      <div class="goal-item" style="animation-delay:0.55s">
+        <div class="goal-header">
+          <span class="goal-name">Water Reduction</span>
+          <span class="goal-pct" style="color:var(--accent-blue)">53%</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill fill-blue" style="width:53%"></div></div>
+      </div>
+
+      <div class="goal-item" style="animation-delay:0.6s">
+        <div class="goal-header">
+          <span class="goal-name">Landfill Waste Cut</span>
+          <span class="goal-pct" style="color:var(--accent-purple)">63%</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill fill-purple" style="width:63%"></div></div>
+      </div>
+
+      <div class="goal-item" style="animation-delay:0.65s">
+        <div class="goal-header">
+          <span class="goal-name">Air Travel Reduction</span>
+          <span class="goal-pct" style="color:var(--accent-orange)">68%</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill fill-orange" style="width:68%"></div></div>
+      </div>
+
+      <div class="goal-item" style="animation-delay:0.7s">
+        <div class="goal-header">
+          <span class="goal-name">Supplier Env Programs</span>
+          <span class="goal-pct" style="color:var(--accent-green)">100%</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill fill-full" style="width:100%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: GHG + Water + E-Waste -->
+  <div class="grid-3">
+
+    <!-- GHG Card -->
+    <div class="card" style="animation-delay:0.35s">
+      <div class="card-title">GHG Emissions</div>
+      <div class="card-subtitle">Market-based, metric tons CO₂e</div>
+
+      <div class="scope-row">
+        <div class="scope-item">
+          <div class="scope-label">Scope 1</div>
+          <div class="scope-val num-big" style="color:var(--accent-green)">27,532</div>
+          <div class="scope-unit">MT CO₂e · FY25</div>
+        </div>
+        <div class="scope-item">
+          <div class="scope-label">Scope 2</div>
+          <div class="scope-val num-big" style="color:var(--accent-blue)">237,251</div>
+          <div class="scope-unit">MT CO₂e · FY25</div>
+        </div>
+        <div class="scope-item">
+          <div class="scope-label">Scope 3</div>
+          <div class="scope-val num-big" style="color:var(--accent-orange)">8.53M</div>
+          <div class="scope-unit">MT CO₂e · FY25</div>
+        </div>
+      </div>
+
+      <div class="donut-wrap">
+        <svg class="donut-svg" width="100" height="100" viewBox="0 0 100 100">
+          <circle class="donut-bg" cx="50" cy="50" r="36"/>
+          <!-- Scope 3 = dominant -->
+          <circle class="donut-arc arc-green" cx="50" cy="50" r="36"
+            stroke-dashoffset="25" transform="rotate(-90 50 50)"/>
+          <circle class="donut-arc arc-purple" cx="50" cy="50" r="36"
+            stroke-dashoffset="-198" transform="rotate(-90 50 50)"/>
+          <circle class="donut-arc arc-orange" cx="50" cy="50" r="36"
+            stroke-dashoffset="-213" transform="rotate(-90 50 50)"/>
+          <text x="50" y="47" text-anchor="middle" fill="#f0f2f7" font-family="Syne" font-size="12" font-weight="800">96%</text>
+          <text x="50" y="58" text-anchor="middle" fill="#6b7280" font-size="8">Scope 3</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="donut-legend-item">
+            <div class="dl-dot" style="background:var(--accent-green)"></div>
+            <div><div class="dl-label">Scope 3</div><div class="dl-val">8.53M MT</div></div>
+          </div>
+          <div class="donut-legend-item">
+            <div class="dl-dot" style="background:var(--accent-purple)"></div>
+            <div><div class="dl-label">Scope 2</div><div class="dl-val">237K MT</div></div>
+          </div>
+          <div class="donut-legend-item">
+            <div class="dl-dot" style="background:var(--accent-orange)"></div>
+            <div><div class="dl-label">Scope 1</div><div class="dl-val">27.5K MT</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Water & Waste -->
+    <div class="card" style="animation-delay:0.45s">
+      <div class="card-title">Water &amp; Waste</div>
+      <div class="card-subtitle">FY2024 vs FY2025 comparison</div>
+
+      <div class="hbar-legend">
+        <span><span class="hl-dot" style="background:rgba(167,139,250,0.5)"></span>FY2024</span>
+        <span><span class="hl-dot" style="background:var(--accent-green)"></span>FY2025</span>
+      </div>
+
+      <div class="hbar-item">
+        <div class="hbar-label"><span>Potable Water</span><span style="color:var(--text)">M liters</span></div>
+        <div class="hbar-track" style="height:10px;border-radius:6px;overflow:hidden;">
+          <div style="background:rgba(167,139,250,0.4);height:4px;border-radius:4px;margin-bottom:2px;width:90%;animation:growWidth 1s ease 0.4s both;"></div>
+          <div style="background:var(--accent-green);height:4px;border-radius:4px;width:72%;animation:growWidth 1s ease 0.6s both;"></div>
+        </div>
+      </div>
+
+      <div class="hbar-item" style="margin-top:14px">
+        <div class="hbar-label"><span>Water Recycled</span><span style="color:var(--text)">M liters</span></div>
+        <div class="hbar-track" style="height:10px;border-radius:6px;overflow:hidden;">
+          <div style="background:rgba(167,139,250,0.4);height:4px;border-radius:4px;margin-bottom:2px;width:55%;animation:growWidth 1s ease 0.5s both;"></div>
+          <div style="background:var(--accent-green);height:4px;border-radius:4px;width:60%;animation:growWidth 1s ease 0.7s both;"></div>
+        </div>
+      </div>
+
+      <div class="hbar-item" style="margin-top:14px">
+        <div class="hbar-label"><span>Landfill Waste</span><span style="color:var(--text)">M liters</span></div>
+        <div class="hbar-track" style="height:10px;border-radius:6px;overflow:hidden;">
+          <div style="background:rgba(167,139,250,0.4);height:4px;border-radius:4px;margin-bottom:2px;width:18%;animation:growWidth 1s ease 0.55s both;"></div>
+          <div style="background:var(--accent-orange);height:4px;border-radius:4px;width:5%;animation:growWidth 1s ease 0.75s both;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Electronic Waste -->
+    <div class="card" style="animation-delay:0.55s">
+      <div class="card-title">Electronic Waste</div>
+      <div class="card-subtitle">Hardware collected &amp; processed (lbs)</div>
+
+      <div class="donut-wrap" style="justify-content:center;flex-direction:column;align-items:center;gap:16px">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle fill="none" stroke="var(--surface3)" stroke-width="10" cx="55" cy="55" r="40"/>
+          <!-- Recycled 96% -->
+          <circle fill="none" stroke="var(--accent-green)" stroke-width="10"
+            cx="55" cy="55" r="40"
+            stroke-dasharray="0 251"
+            stroke-linecap="round"
+            transform="rotate(-90 55 55)"
+            style="animation: drawArcFull 1.5s ease 0.4s forwards"/>
+          <!-- Reused ~4% -->
+          <circle fill="none" stroke="var(--accent-purple)" stroke-width="10"
+            cx="55" cy="55" r="40"
+            stroke-dasharray="0 251"
+            stroke-linecap="round"
+            transform="rotate(-90 55 55)"
+            style="animation: drawArcSmall 1.5s ease 0.6s forwards"/>
+          <!-- Landfill ~0.6% -->
+          <circle fill="none" stroke="var(--accent-orange)" stroke-width="10"
+            cx="55" cy="55" r="40"
+            stroke-dasharray="0 251"
+            stroke-linecap="round"
+            transform="rotate(-90 55 55)"
+            style="animation: drawArcTiny 1.5s ease 0.8s forwards"/>
+          <text x="55" y="51" text-anchor="middle" fill="#f0f2f7" font-family="Syne" font-size="14" font-weight="800">99.4%</text>
+          <text x="55" y="63" text-anchor="middle" fill="#6b7280" font-size="9">Recovered</text>
+        </svg>
+
+        <div style="width:100%">
+          <div class="donut-legend-item">
+            <div class="dl-dot" style="background:var(--accent-green)"></div>
+            <div><div class="dl-label">Recycled</div><div class="dl-val">8.57M lbs</div></div>
+          </div>
+          <div class="donut-legend-item">
+            <div class="dl-dot" style="background:var(--accent-purple)"></div>
+            <div><div class="dl-label">Reused</div><div class="dl-val">382K lbs</div></div>
+          </div>
+          <div class="donut-legend-item">
+            <div class="dl-dot" style="background:var(--accent-orange)"></div>
+            <div><div class="dl-label">Landfill</div><div class="dl-val">54K lbs</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes drawArcFull { to { stroke-dasharray: 242 251; stroke-dashoffset: 0; } }
+    @keyframes drawArcSmall { to { stroke-dasharray: 242 251; stroke-dashoffset: -242; } }
+    @keyframes drawArcTiny { to { stroke-dasharray: 10 251; stroke-dashoffset: -242; } }
+  </style>
+
+  <!-- ROW 4: Commitments + Supply Chain -->
+  <div class="grid-2-equal">
+
+    <!-- New Commitments -->
+    <div class="card" style="animation-delay:0.5s">
+      <div class="card-title">New 2030–2035 Commitments</div>
+      <div class="card-subtitle">Forward-looking sustainability targets</div>
+
+      <div class="commit-item" style="animation-delay:0.6s">
+        <div class="commit-icon">🌱</div>
+        <div class="commit-body">
+          <div class="commit-name">Net Zero Emissions by 2050</div>
+          <div class="commit-desc">50% reduction by 2030 vs 2020 baseline (Scopes 1, 2 &amp; 3)</div>
+          <span class="commit-badge badge-track">On Track</span>
+        </div>
+      </div>
+
+      <div class="commit-item" style="animation-delay:0.65s">
+        <div class="commit-icon">⚡</div>
+        <div class="commit-body">
+          <div class="commit-name">100% Carbon-Free AI Data Centers</div>
+          <div class="commit-desc">Oracle Custom AI Data Centers by 2035</div>
+          <span class="commit-badge badge-new">New Goal</span>
+        </div>
+      </div>
+
+      <div class="commit-item" style="animation-delay:0.7s">
+        <div class="commit-icon">💧</div>
+        <div class="commit-body">
+          <div class="commit-name">50% Water Use Reduction</div>
+          <div class="commit-desc">By 2035 vs 2025 baseline (Water-Stressed Regions)</div>
+          <span class="commit-badge badge-new">New Goal</span>
+        </div>
+      </div>
+
+      <div class="commit-item" style="animation-delay:0.75s">
+        <div class="commit-icon">♻️</div>
+        <div class="commit-body">
+          <div class="commit-name">90% Landfill Waste Diversion</div>
+          <div class="commit-desc">By 2035, currently at 63% reduction</div>
+          <span class="commit-badge badge-progress">In Progress</span>
+        </div>
+      </div>
+
+      <div class="commit-item" style="animation-delay:0.8s">
+        <div class="commit-icon">📉</div>
+        <div class="commit-body">
+          <div class="commit-name">20% Carbon Emissions per MW Reduction</div>
+          <div class="commit-desc">By 2030 vs 2020 baseline for IT capacity</div>
+          <span class="commit-badge badge-new">New Goal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supply Chain -->
+    <div class="card" style="animation-delay:0.6s">
+      <div class="card-title">Supply Chain Sustainability</div>
+      <div class="card-subtitle">Supplier program compliance, FY25</div>
+
+      <div class="supply-grid">
+        <div class="supply-item">
+          <div class="supply-val green">100%</div>
+          <div class="supply-desc">Tier 1&amp;2 suppliers with env. programs</div>
+        </div>
+        <div class="supply-item">
+          <div class="supply-val">100%</div>
+          <div class="supply-desc">Tier 1&amp;2 with emission reduction targets</div>
+        </div>
+        <div class="supply-item">
+          <div class="supply-val orange">82</div>
+          <div class="supply-desc">RBA audits conducted in FY25</div>
+        </div>
+        <div class="supply-item">
+          <div class="supply-val green">100%</div>
+          <div class="supply-desc">ISO 14001 certified manufacturing</div>
+        </div>
+      </div>
+
+      <div class="card-title" style="margin-top:4px;margin-bottom:12px">E-Waste Recovery (FY25)</div>
+
+      <div class="ewaste-item">
+        <div class="ewaste-header">
+          <span class="ewaste-name">Hardware Recycled or Reused</span>
+          <span class="ewaste-val" style="color:var(--accent-green)">99.4%</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill fill-green" style="width:99.4%"></div></div>
+      </div>
+
+      <div class="ewaste-item">
+        <div class="ewaste-header">
+          <span class="ewaste-name">Customer hardware collected</span>
+          <span class="ewaste-val" style="color:var(--accent-blue)">7.5M lbs</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill fill-blue" style="width:75%"></div></div>
+      </div>
+
+      <div class="ewaste-item">
+        <div class="ewaste-header">
+          <span class="ewaste-name">ISO 14001 recycling partners</span>
+          <span class="ewaste-val" style="color:var(--accent-green)">100%</span>
+        </div>
+        <div class="goal-track"><div class="goal-fill fill-green" style="width:100%"></div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div>Data sourced from Oracle Environmental and Social Impact Datasheet v5 (January 2026) and oracle.com/social-impact. FY25 = June 1, 2024 – May 31, 2025.</div>
+    <div class="footer-links">
+      <a href="#">Download Datasheet PDF</a>
+      <a href="#">Oracle Planet Page</a>
+      <a href="#">Full ESG Report</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Animate numbers counting up
+  document.querySelectorAll('.kpi-value').forEach(el => {
+    const text = el.textContent;
+    el.style.opacity = '0';
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.3s';
+      el.style.opacity = '1';
+    }, 300);
+  });
+
+  // Tab switching
+  document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Stagger card animations on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+</script>
+</body>
+</html>
